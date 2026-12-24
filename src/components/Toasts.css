@@ -1,0 +1,9 @@
+.nd-toasts { position: fixed; right: 18px; bottom: 76px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+.nd-toast {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 12.5px; font-weight: 500;
+  background: #fff; color: #263449; border: 1px solid #e8ecf0; border-left: 3px solid #1fa35c; border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 35, 55, 0.14); animation: ndPop 0.2s ease;
+}
+.nd-toast.success svg { color: #1fa35c; }
+.nd-toast.error { border-left-color: #d92d35; }
+.nd-toast.error svg { color: #d92d35; }

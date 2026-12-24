@@ -1,0 +1,29 @@
+.mt-window { position: relative; flex: 1; height: 196px; min-height: 196px; overflow: hidden; margin: 0 2px 4px; border: 1px solid #eceff3; border-radius: 6px; }
+.mt-window::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 1px; background: #cfd5dc; z-index: 1; }
+.mt-track { animation: mtScroll linear infinite; }
+.mt-window:hover .mt-track { animation-play-state: paused; }
+@keyframes mtScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+.mt-row {
+  position: relative; display: grid; grid-template-columns: 74px minmax(110px, 1.1fr) 78px minmax(0, 1.4fr) auto; align-items: center; gap: 8px;
+  height: 66px; padding: 0 20px 0 42px; border-bottom: 1px solid #e3e6ea;
+}
+.mt-dot { position: absolute; left: 11px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border: 1px solid #8a929c; border-radius: 50%; background: #fff; z-index: 2; }
+.mt-time { font-size: 12.5px; font-weight: 600; color: #172235; }
+.mt-name { font-size: 12.5px; font-weight: 600; color: #172235; }
+.mt-bed { font-size: 10.5px; color: #6b7a8e; }
+.mt-drug { font-size: 12.5px; font-weight: 500; color: #34445a; }
+.mt-status { display: flex; justify-content: flex-end; }
+
+@media (max-width: 640px) {
+  .mt-row { grid-template-columns: 62px 1fr auto; grid-template-areas: "time name status" "time drug status"; row-gap: 0; }
+  .mt-time { grid-area: time; }
+  .mt-name { grid-area: name; }
+  .mt-bed { display: none; }
+  .mt-drug { grid-area: drug; }
+  .mt-status { grid-area: status; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-track { animation: none; }
+  .mt-window { overflow-y: auto; }
+}

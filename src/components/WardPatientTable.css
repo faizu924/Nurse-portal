@@ -1,0 +1,49 @@
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.card-head h3 { font-size: 13px; font-weight: 600; color: #172235; }
+.card-head .red { color: #c80003; }
+
+.wpt-scroll { overflow-x: auto; }
+.wpt-table { width: 100%; min-width: 660px; border-collapse: collapse; }
+.wpt-table th { padding: 10px 8px; border-bottom: 1px solid #d9dde3; text-align: left; font-size: 12.5px; font-weight: 600; color: #172235; white-space: nowrap; }
+.wpt-table td { padding: 11px 8px; border-bottom: 1px solid #eceff3; font-size: 12.5px; color: #34445a; }
+.wpt-table tr:last-child td { border-bottom: none; }
+.wpt-table tr.bold td { font-weight: 600; color: #172235; }
+.wpt-table tbody tr { transition: background 0.2s; }
+.wpt-table tbody tr:hover { background: #f7fafd; }
+.wpt-eye { display: grid; place-items: center; width: 24px; height: 24px; border: none; background: transparent; color: #1a47c8; cursor: pointer; border-radius: 6px; transition: background 0.2s, transform 0.2s; }
+.wpt-eye:hover { background: #e7efff; transform: scale(1.1); }
+.wpt-table .nowrap { white-space: nowrap; }
+
+
+/* Dashboard-only ward labels: compact, legible and distinct from the full patient page. */
+.wpt-ward-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 150px;
+  padding: 4px 9px;
+  border: 1px solid #dcebe9;
+  border-radius: 7px;
+  background: #f0f7f5;
+  color: #287a6b;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Centre only the Ward column heading and its values on the dashboard table. */
+.wpt-table th:nth-child(2),
+.wpt-table td:nth-child(2) { text-align: center; }
+.wpt-table td:nth-child(2) .wpt-ward-tag { margin-inline: auto; }
+
+/* Compact ward identifier badge (e.g. ICU-A, General-A). */
+.wpt-ward-tag {
+  padding: 3px 10px;
+  border: 1px solid #d3e0ef;
+  border-radius: 7px;
+  background: #e9f0f9;
+  color: #4a6c96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}

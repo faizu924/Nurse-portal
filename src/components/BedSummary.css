@@ -1,0 +1,13 @@
+.bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bs-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 10px;
+  border: 1px solid #e3e6ea; border-radius: 10px; background: #fff; color: #172235; cursor: pointer; transition: all 0.2s ease;
+}
+.bs-tile strong { font-size: 18px; font-weight: 700; }
+.bs-tile span { font-size: 12.5px; font-weight: 600; color: #34445a; }
+.bs-arrow { position: absolute; top: 7px; right: 8px; color: #8996a6; }
+.bs-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 40, 60, 0.1); border-color: #bcd3f2; }
+.bs-tile.available svg:not(.bs-arrow) { color: #1fa35c; }
+.bs-tile.occupied svg:not(.bs-arrow) { color: #1a47c8; }
+.bs-tile.cleaning svg:not(.bs-arrow) { color: #f2a93b; }
+.bs-tile.reserved svg:not(.bs-arrow) { color: #7a4fd0; }

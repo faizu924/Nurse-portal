@@ -1,0 +1,32 @@
+/* BloomLife light-blue information banner */
+.shift-banner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.7fr 1.1fr auto;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 20px;
+  border: 1px solid #d9edf4;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #e8f6fb 0%, #f2f9fc 58%, #eaf6fa 100%);
+  color: #263b4c;
+  box-shadow: 0 3px 12px rgba(31, 104, 132, 0.09);
+}
+.sb-item { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-right: 1px solid #c9e1eb; min-width: 0; }
+.sb-item:first-child { padding-left: 0; }
+.sb-item > svg { color: #078fbe; flex-shrink: 0; }
+.sb-item small { display: block; font-size: 11px; color: #687f90; }
+.sb-item strong { display: block; font-size: 14px; font-weight: 650; color: #20384a; white-space: nowrap; }
+.sb-nurse img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(22, 71, 94, .15); flex-shrink: 0; }
+.sb-bell { position: relative; width: 42px; height: 38px; margin-left: 6px; display: grid; place-items: center; border: 1px solid transparent; background: transparent; color: #078fbe; cursor: pointer; border-radius: 10px; transition: background .2s, border-color .2s; }
+.sb-bell:hover { background: #d9eff7; border-color: #c4e4ef; }
+.sb-badge { position: absolute; top: 2px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: #e34d50; color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+@media (max-width: 1120px) { .shift-banner { padding: 11px 14px; } .sb-item { padding: 0 10px; } }
+@media (max-width: 960px) {
+  .shift-banner { grid-template-columns: 1fr 1fr; gap: 10px 0; padding: 12px 14px; }
+  .sb-item { border-right: none; padding: 0 6px; }
+  .sb-item:nth-child(3) { grid-column: 1 / -1; }
+  .sb-item strong { white-space: normal; }
+  .sb-bell { justify-self: start; margin-left: 0; grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 420px) { .sb-item strong { font-size: 12px; } .sb-item small { font-size: 10px; } }

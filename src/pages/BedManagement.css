@@ -1,0 +1,43 @@
+/* Bed Management - grouped floors / units, filters, legend and header actions (existing BloomLife tokens). */
+.bmx-head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.bmx-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.bmx-selects { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bmx-select { flex: none; width: 160px; }
+.bmx-reset { height: 40px; }
+.bmx-legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; font-size: 12px; color: #4a586b; }
+.bmx-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.bmx-dot { width: 9px; height: 9px; border-radius: 50%; }
+.bmx-dot.available { background: #4a9a77; } .bmx-dot.occupied { background: #d57a7a; }
+.bmx-dot.cleaning { background: #d9954a; } .bmx-dot.reserved { background: #9381c4; }
+
+.bmx-group { padding: 16px 0 6px; }
+.bmx-group + .bmx-group { margin-top: 10px; border-top: 1px solid #e8eef2; }
+.bmx-group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.bmx-group-head h3 { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #172235; }
+.bmx-group-head h3 svg { color: var(--bl-primary-dark); }
+.bmx-unit { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: #748797; }
+.bmx-sep { width: 6px; height: 6px; border-radius: 50%; background: #9db0bd; }
+.bmx-count { font-size: 12px; font-weight: 600; color: #748797; }
+.bm-bed .bmx-uhid { margin-top: 1px; font-size: 10px; color: #8a99a8; }
+
+@media (max-width: 640px) { .bmx-select { width: 100%; flex: 1 1 140px; } .bmx-head-actions { width: 100%; } .bmx-head-actions .nd-btn { flex: 1; } }
+
+/* Lighter pastel bed cards (overrides the earlier, deeper tints). */
+.bm-bed { box-shadow: 0 1px 2px rgba(40, 60, 80, .04); }
+.bm-bed.available { background: #f6fbf8; border-color: #e0f0e7; }
+.bm-bed.available .bm-bed-icon { color: #62a98a; border-color: #e0f0e7; }
+.bm-bed.available .bm-bed-status { color: #3d8265; background: #e6f4ec; }
+.bm-bed.occupied { background: #fef6f5; border-color: #f8e2df; }
+.bm-bed.occupied .bm-bed-icon { color: #dc908b; border-color: #f8e2df; }
+.bm-bed.occupied .bm-bed-status { color: #b25a54; background: #fbe8e6; }
+.bm-bed.cleaning { background: #fffaf2; border-color: #f9ecd4; }
+.bm-bed.cleaning .bm-bed-icon { color: #dca96a; border-color: #f9ecd4; }
+.bm-bed.cleaning .bm-bed-status { color: #98692a; background: #fcf0da; }
+.bm-bed.reserved { background: #faf8fe; border-color: #eae4f6; }
+.bm-bed.reserved .bm-bed-icon { color: #a798cf; border-color: #eae4f6; }
+.bm-bed.reserved .bm-bed-status { color: #6f5fa3; background: #eee9f9; }
+.bm-bed.available:hover { background: #f0f9f4; border-color: #cfe8da; box-shadow: 0 5px 12px rgba(80, 160, 120, .10); }
+.bm-bed.occupied:hover { background: #fdf0ee; border-color: #f2cfcb; box-shadow: 0 5px 12px rgba(210, 120, 120, .10); }
+.bm-bed.cleaning:hover { background: #fff5e6; border-color: #f2dcb6; box-shadow: 0 5px 12px rgba(210, 150, 80, .11); }
+.bm-bed.reserved:hover { background: #f4f0fb; border-color: #d9cfee; box-shadow: 0 5px 12px rgba(140, 115, 190, .11); }

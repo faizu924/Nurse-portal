@@ -1,0 +1,931 @@
+
+/* ==========================================
+   BLOOMLIFE HOSPITAL - NAVBAR
+========================================== */
+
+.bl-header,
+.bl-header * {
+  box-sizing: border-box;
+}
+
+.bl-header {
+  width: 100%;
+  height: 70px;
+
+  padding: 7px 15px;
+
+  display: grid;
+
+  grid-template-columns: 180px minmax(0, 1fr) 115px;
+
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #edf0f3;
+
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+
+/* ==========================================
+   LEFT SIDE - BRAND
+========================================== */
+
+.bl-brand {
+  height: 100%;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+}
+
+.bl-logo {
+  width: 135px;
+  height: 46px;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+.bl-subtitle {
+  position: absolute;
+
+  left: 27px;
+  bottom: 0px;
+
+  font-size: 8px;
+  font-weight: 400;
+
+  color: #939ba7;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   DESKTOP NAVIGATION CONTAINER
+========================================== */
+
+.bl-desktop-nav {
+  width: 100%;
+  min-width: 0;
+
+  height: 50px;
+
+  padding: 5px 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 2px;
+
+  background: #ffffff;
+
+  border: 1px solid #e8ecf0;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 2px 5px rgba(20, 40, 60, 0.07);
+
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   NAVIGATION ITEMS
+========================================== */
+
+.bl-nav-link {
+  height: 37px;
+
+  padding: 0 5px;
+
+  flex: 1 1 0;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: #647286;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bl-nav-link svg {
+  width: 14px;
+  height: 14px;
+
+  flex-shrink: 0;
+}
+
+.bl-nav-link span {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bl-nav-link:hover {
+  color: #0797c8;
+
+  background: #f1f8fc;
+
+  transform: translateY(-1px);
+}
+
+.bl-nav-link.active {
+  color: #078fbe;
+
+  background: #e7f5fc;
+
+  box-shadow:
+    0 2px 6px rgba(20, 145, 190, 0.08);
+
+  animation: blActiveAnimation 0.3s ease;
+}
+
+
+/* ==========================================
+   ACTIVE ANIMATION
+========================================== */
+
+@keyframes blActiveAnimation {
+
+  from {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+}
+
+
+/* ==========================================
+   RIGHT SIDE ACTIONS
+========================================== */
+
+.bl-actions {
+  width: 115px;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 9px;
+}
+
+.bl-profile {
+  width: 35px;
+  height: 35px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e6e9ed;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  transition: transform 0.3s ease;
+}
+
+.bl-profile:hover {
+  transform: scale(1.08);
+}
+
+.bl-profile img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.bl-icon-button {
+  width: 23px;
+  height: 32px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+
+  background: transparent;
+
+  color: #697689;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.bl-icon-button:hover {
+  color: #1097c5;
+
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   NOTIFICATION DOT
+========================================== */
+
+.bl-notification-dot {
+  position: absolute;
+
+  top: 3px;
+  right: 0px;
+
+  width: 7px;
+  height: 7px;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+  background: #e34d50;
+
+  animation: blPulse 1.8s infinite;
+}
+
+@keyframes blPulse {
+
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(227, 77, 80, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(227, 77, 80, 0);
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE HAMBURGER
+========================================== */
+
+.bl-menu-toggle {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e8edf1;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #526174;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.bl-menu-toggle:hover {
+  color: #078fbe;
+  background: #f1f8fc;
+}
+
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+.bl-mobile-menu {
+  display: none;
+}
+
+
+/* ==========================================
+   TABLET / SMALL DESKTOP
+========================================== */
+
+@media (min-width: 1051px) and (max-width: 1250px) {
+
+  .bl-header {
+    grid-template-columns: 145px minmax(0, 1fr) 105px;
+
+    gap: 8px;
+
+    padding: 7px 10px;
+  }
+
+  .bl-logo {
+    width: 125px;
+  }
+
+  .bl-actions {
+    width: 105px;
+    gap: 6px;
+  }
+
+  .bl-nav-link {
+    font-size: 9.5px;
+    padding: 0 3px;
+    gap: 3px;
+  }
+
+  .bl-nav-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE AND TABLET VIEW
+========================================== */
+
+@media (max-width: 1050px) {
+
+  .bl-header {
+    width: 100%;
+
+    height: 66px;
+
+    padding: 7px 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+  }
+
+
+  /* BRAND */
+
+  .bl-brand {
+    flex: 1;
+    height: 100%;
+  }
+
+  .bl-logo {
+    width: 130px;
+    height: 45px;
+  }
+
+
+  /* HIDE DESKTOP NAV */
+
+  .bl-desktop-nav {
+    display: none;
+  }
+
+
+  /* HIDE DESKTOP ACTIONS */
+
+  .bl-actions {
+    display: none;
+  }
+
+
+  /* SHOW HAMBURGER */
+
+  .bl-menu-toggle {
+    display: flex;
+
+    flex-shrink: 0;
+
+    position: relative;
+    z-index: 1103;
+  }
+
+
+  /* MOBILE MENU PANEL */
+
+  .bl-mobile-menu {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    position: absolute;
+
+    top: calc(100% + 7px);
+    right: 12px;
+
+    width: min(310px, calc(100vw - 24px));
+
+    max-height: calc(100dvh - 85px);
+
+    overflow-y: auto;
+
+    padding: 14px;
+
+    background: #ffffff;
+
+    border: 1px solid #e8edf1;
+
+    border-radius: 15px;
+
+    box-shadow:
+      0 12px 35px rgba(20, 35, 55, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateY(-10px) scale(0.98);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+
+    z-index: 1102;
+  }
+
+
+  /* OPEN MENU */
+
+  .bl-mobile-menu.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+  }
+
+
+  /* MOBILE MENU HEADING */
+
+  .bl-mobile-menu-heading {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 5px 9px 12px;
+
+    color: #293b50;
+
+    font-size: 13px;
+
+    font-weight: 650;
+  }
+
+  .bl-mobile-menu-heading small {
+    color: #929aa6;
+
+    font-size: 10px;
+
+    font-weight: 400;
+  }
+
+
+  /* MOBILE MENU LINKS */
+
+  .bl-mobile-link {
+    width: 100%;
+
+    min-height: 43px;
+
+    padding: 0 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #657386;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+  }
+
+  .bl-mobile-link:hover {
+    color: #1097c5;
+
+    background: #f1f8fc;
+  }
+
+  .bl-mobile-link.active {
+    color: #078fbe;
+
+    background: #e7f5fc;
+
+    font-weight: 600;
+  }
+
+
+  /* DIVIDER */
+
+  .bl-mobile-divider {
+    width: 100%;
+
+    height: 1px;
+
+    margin: 7px 0;
+
+    background: #edf0f3;
+  }
+
+
+  /* LOGOUT */
+
+  .bl-mobile-link.logout {
+    color: #df5757;
+  }
+
+
+  /* BACKDROP */
+
+  .bl-menu-overlay {
+    display: block;
+
+    position: fixed;
+
+    inset: 66px 0 0;
+
+    background: rgba(20, 35, 50, 0.18);
+
+    z-index: 1099;
+
+    animation: blOverlayAnimation 0.2s ease;
+  }
+
+  @keyframes blOverlayAnimation {
+
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+
+  }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+
+  .bl-header {
+    padding: 7px 10px;
+  }
+
+  .bl-logo {
+    width: 118px;
+  }
+
+  .bl-menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bl-header *,
+  .bl-header *::before,
+  .bl-header *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+/* =====================================
+   BLOOMLIFE NAVBAR - FINAL DESKTOP FIX
+===================================== */
+
+@media (min-width: 1051px) {
+
+  .bl-header {
+    width: 100%;
+    height: 70px;
+
+    padding: 7px 15px;
+
+    display: grid;
+
+    /* Reduce logo space and expand navigation */
+    grid-template-columns: 145px minmax(0, 1fr) 110px;
+
+    gap: 8px;
+
+    align-items: center;
+  }
+
+  /* LOGO SECTION */
+
+  .bl-brand {
+    width: 145px;
+    min-width: 0;
+  }
+
+  .bl-logo {
+    width: 130px;
+    height: 45px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* NAVIGATION CONTAINER */
+
+  .bl-desktop-nav {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+
+    padding: 5px 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 3px;
+
+    overflow: hidden;
+
+    border: 1px solid #e8ecf0;
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 5px rgba(20, 40, 60, 0.07);
+  }
+
+  /* NAVIGATION ITEMS */
+
+  .bl-nav-link {
+    flex: 0 1 auto;
+    min-width: 0;
+
+    height: 37px;
+
+    padding: 0 8px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+
+    gap: 5px;
+
+    white-space: nowrap;
+
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .bl-nav-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .bl-nav-link span {
+    white-space: nowrap;
+    overflow: visible;
+  }
+
+  /* RIGHT ACTIONS */
+
+  .bl-actions {
+    width: 110px;
+    min-width: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+  }
+
+  .bl-profile {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .bl-icon-button {
+    flex-shrink: 0;
+  }
+
+}
+
+
+/* ==========================================
+   NURSE DASHBOARD ADDITIONS
+========================================== */
+
+.bl-brand { flex-direction: column; align-items: flex-start; justify-content: center; }
+.bl-subtitle { position: static; margin-top: -4px; padding-left: 4px; font-size: 8px; color: #7b8593; }
+
+@media (min-width: 1051px) {
+  .bl-desktop-nav {
+    width: max-content;
+    justify-self: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 12px;
+  }
+  .bl-nav-link { padding: 0 12px; font-size: 13px; }
+  .bl-actions { gap: 14px; }
+}
+
+.bl-nav-link { text-decoration: none; }
+.bl-bell-wrap { position: relative; }
+
+.bl-bell-panel {
+  position: absolute; top: calc(100% + 12px); right: -10px; width: 310px; max-width: calc(100vw - 24px);
+  background: #fff; border: 1px solid #e8edf1; border-radius: 15px; box-shadow: 0 12px 35px rgba(20, 35, 55, 0.15);
+  padding: 12px; z-index: 1200; animation: blOverlayAnimation 0.2s ease;
+}
+.bl-bell-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 6px 8px; font-size: 13px; color: #293b50; }
+.bl-bell-head span { font-size: 11px; color: #d92d35; font-weight: 600; }
+.bl-bell-empty { padding: 14px 6px; font-size: 12px; color: #8996a6; }
+.bl-bell-panel ul { list-style: none; max-height: 260px; overflow-y: auto; }
+.bl-bell-panel li { display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-top: 1px solid #f0f3f6; font-size: 12px; color: #d92d35; }
+.bl-bell-panel li span { flex: 1; font-weight: 500; }
+.bl-bell-panel li button {
+  border: 1px solid #dce5ef; background: #fff; color: #078fbe; font-family: inherit; font-size: 10.5px; font-weight: 600;
+  padding: 3px 8px; border-radius: 8px; cursor: pointer;
+}
+.bl-bell-panel li button:hover { background: #f1f8fc; }
+.bl-bell-foot {
+  width: 100%; margin-top: 8px; padding: 8px; border: none; border-radius: 10px; background: #e7f5fc; color: #078fbe;
+  font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.bl-bell-foot:hover { background: #d8eef9; }
+
+@media (max-width: 1050px) {
+  .bl-brand { flex-direction: column; }
+}
+
+
+/* ==========================================
+   SCROLL: HEADER <-> FOOTER MENU
+========================================== */
+
+.bl-header { transition: transform 0.3s ease; }
+
+/* transform is set only when hidden, so dialogs inside the header stay full screen */
+.bl-header.bl-header-hidden:not(:has(:focus-visible)) { transform: translateY(-100%); }
+
+.bl-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900; /* below dialogs */
+  display: flex;
+  justify-content: center;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #f4f5f7;
+  border-top: 1px solid #edf0f3;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+
+.bl-footer.show { transform: translateY(0); visibility: visible; }
+
+.bl-footer-nav {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 12px;
+  background: #fff;
+  border: 1px solid #e8ecf0;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(20, 40, 60, 0.1);
+}
+
+.bl-footer-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 37px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #647286;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bl-footer-link svg { flex-shrink: 0; }
+.bl-footer-link:hover { color: #0797c8; background: #f1f8fc; }
+.bl-footer-link.active { color: #078fbe; background: #e7f5fc; }
+
+/* Phones: icon above label, equal widths */
+@media (max-width: 640px) {
+  .bl-footer-nav { width: 100%; gap: 2px; padding: 4px; }
+  .bl-footer-link {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 2px;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-header, .bl-footer { transition: none; }
+}
+
+@media print {
+  .bl-footer { display: none; }
+}

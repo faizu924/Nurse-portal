@@ -1,0 +1,23 @@
+.stat-card {
+  display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 76px; padding: 12px 18px;
+  border: 1px solid #f0f2f5; border-radius: 8px; background: #fff; color: #172235; text-align: left; cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.stat-card { position: relative; }
+.stat-go { position: absolute; top: 10px; right: 12px; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
+.stat-card:hover .stat-go, .stat-card.active .stat-go { opacity: 1; transform: translate(2px, -2px); }
+.stat-card:focus-visible { outline: 2px solid #1a47c8; outline-offset: 2px; }
+.stat-text { display: flex; flex-direction: column; }
+.stat-label { font-size: 13px; font-weight: 600; }
+.stat-value { font-size: 25px; font-weight: 700; line-height: 1.2; }
+.stat-sub { font-size: 11px; font-weight: 500; color: #34445a; }
+.stat-icon { display: grid; place-items: center; }
+.tone-blue .stat-icon { color: #1c70d8; }
+.tone-orange .stat-icon { color: #f2a93b; }
+.tone-red .stat-icon { color: #d92d35; }
+.stat-card.static, .stat-card.static:hover { cursor: default; transform: none; box-shadow: none; }
+.stat-card.static.tone-red:hover { background: #fff; }
+.stat-card:not(.static):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 40, 60, 0.1); }
+.stat-card.tone-blue.active, .stat-card.tone-blue:hover { background: #e2edf8; }
+.stat-card.tone-orange.active, .stat-card.tone-orange:hover { background: #f8e0b8; box-shadow: 0 6px 14px rgba(242, 169, 59, 0.28); }
+.stat-card.tone-red.active, .stat-card.tone-red:not(.static):hover { background: #fde3e4; }

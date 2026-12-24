@@ -1,0 +1,30 @@
+.mdt { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px 12px; background: #fff; border: 1px solid #eef1f4; border-radius: 12px; box-shadow: var(--bl-card-shadow); }
+.mdt h3 { margin-bottom: 12px; font-size: 13.5px; font-weight: 600; color: #172235; }
+.mdt-list { position: relative; list-style: none; flex: 1; }
+.mdt-list.scroll { max-height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #a9bdd4 #f0f4f8; }
+.mdt-list::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: 18px; width: 1px; background: #d5dbe3; }
+.mdt-list.scroll::before { display: none; }
+.mdt-row {
+  position: relative; display: grid; grid-template-columns: 78px 32px minmax(0, 1.15fr) minmax(0, 1.2fr) auto; align-items: center; gap: 10px;
+  width: 100%; min-height: 54px; padding: 6px 4px 6px 24px; border: none; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; transition: background 0.2s;
+}
+.mdt-row:hover { background: #f7fafd; }
+.mdt-row:focus-visible { outline: 2px solid #4aa8d6; outline-offset: -2px; }
+.mdt-dot { position: absolute; left: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border: 2px solid #9aa4b1; border-radius: 50%; background: #fff; z-index: 1; }
+.mdt-dot.first { border-color: #f2851f; }
+.mdt-time strong { display: block; font-size: 11.5px; font-weight: 600; color: #172235; white-space: nowrap; }
+.mdt-time em { display: block; margin-top: 1px; font-style: normal; font-size: 10px; font-weight: 500; color: #e8553a; white-space: nowrap; }
+.mdt-row img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #e6e9ed; }
+.mdt-who { min-width: 0; font-size: 11.5px; color: #172235; }
+.mdt-who strong { font-weight: 600; }
+.mdt-who small { font-size: 10.5px; color: #6b7a8e; white-space: nowrap; }
+.mdt-drug { min-width: 0; font-size: 11.5px; color: #34445a; }
+.mdt .nd-pill.med { min-width: 66px; text-align: center; }
+.mdt-link { align-self: center; margin-top: 10px; padding: 6px 14px; border: none; border-radius: 8px; background: transparent; color: #1a47c8; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.mdt-link:hover { background: #eef3ff; }
+
+@media (max-width: 760px) {
+  .mdt-row { grid-template-columns: 70px 30px minmax(0, 1fr) auto; row-gap: 2px; }
+  .mdt-drug { grid-column: 3 / 4; grid-row: 2; }
+  .mdt-row .nd-pill { grid-column: 4; grid-row: 1 / span 2; }
+}

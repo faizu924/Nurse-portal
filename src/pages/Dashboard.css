@@ -1,0 +1,76 @@
+.dash { width: 100%; }
+.dash-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; margin: 0 0 16px; }
+.dash-main { width: 100%; display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(300px, 1fr); gap: 16px; margin-bottom: 16px; align-items: stretch; }
+.dash-left, .dash-right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.dash-left > .mt-card, .dash-right > #emergency-alerts { flex: 1; display: flex; flex-direction: column; }
+.dash-right > #emergency-alerts .center-row { margin-top: auto; }
+.dash-bottom { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: stretch; }
+@media (max-width: 1024px) { .dash-stats { gap: 14px; } .dash-main { grid-template-columns: 1fr; } .dash-bottom { grid-template-columns: 1fr 1fr; } .dash-bottom > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .dash-stats { grid-template-columns: 1fr; gap: 10px; } .dash-bottom { grid-template-columns: 1fr; } .dash-bottom > :last-child { grid-column: auto; } }
+
+/* Unified BloomLife card treatment: white surfaces, subtle cool borders, restrained accents. */
+.dash .nd-card { border: 1px solid #e4edf2; background: #fff; box-shadow: 0 2px 7px rgba(27, 58, 78, .055); }
+.dash .wpt, .dash .mt-card, .dash .list-card:not(#emergency-alerts), .dash #emergency-alerts, .dash .ntl, .dash .bs, .dash .dd { background: #fff; border-color: #e2ebf0; }
+.dash .wpt-table th { background: #f1f8fb; border-bottom-color: #e0edf2; }
+.dash .mt-window { border-color: #e5edf1; background: #fff; }
+.dash .card-head h3, .dash .list-card h3.lg { color: #20384a; }
+
+/* Summary cards retain category meaning without competing pastel fills. */
+.dash .stat-card { background: #fff; border: 1px solid #e3edf2; border-radius: 11px; }
+.dash .stat-card.tone-blue { background: #f0f8fc; border-color: #d6eaf2; }
+.dash .stat-card.tone-orange { background: #f5fafc; border-color: #dcecf1; }
+.dash .stat-card.tone-red { background: #fff; border-color: #e3edf2; }
+.dash .stat-card.tone-blue.active, .dash .stat-card.tone-blue:not(.static):hover { background: #e4f3f8; border-color: #b9dce8; }
+.dash .stat-card.tone-orange.active, .dash .stat-card.tone-orange:not(.static):hover { background: #eaf5f8; border-color: #c7e3eb; box-shadow: 0 5px 13px rgba(7, 143, 190, .10); }
+.dash .stat-card.tone-red.static:hover { background: #fff; }
+.dash .stat-card.static { cursor: default; }
+.dash .stat-card.static:hover { transform: none; box-shadow: none; }
+
+/* Bed summary tiles use restrained status tints within the same palette. */
+.dash .bs-tile.available { background: #f0f8f6; border-color: #d7ebe5; }
+.dash .bs-tile.occupied { background: #eef6fb; border-color: #d4e7f1; }
+.dash .bs-tile.cleaning { background: #f5f8fa; border-color: #e0e9ee; }
+.dash .bs-tile.reserved { background: #f2f6fa; border-color: #dce7ee; }
+
+
+/* Keep dashboard modules at their natural height instead of stretching short summaries. */
+.dash-bottom > .bs { align-self: start; padding: 14px 15px 13px; }
+.dash .bs .card-head { margin-bottom: 10px; }
+.dash .bs-grid { gap: 8px; }
+.dash .bs-tile { min-height: 104px; padding: 9px 6px 8px; gap: 3px; }
+.dash .bs-tile strong { font-size: 19px; line-height: 1.2; }
+.dash .bs-tile svg:not(.bs-arrow) { width: 23px; height: 23px; }
+.dash .bs-tile span { font-size: 12px; }
+.dash .bs-tile.available { background: #f0f8f5; border-color: #d5eae2; }
+.dash .bs-tile.occupied { background: #eff6fa; border-color: #d7e8ef; }
+.dash .bs-tile.cleaning { background: #fff8ed; border-color: #f1e3ca; }
+.dash .bs-tile.reserved { background: #f4f2f8; border-color: #e5deef; }
+.dash .bs-tile.available svg:not(.bs-arrow) { color: #21866d; }
+.dash .bs-tile.occupied svg:not(.bs-arrow) { color: #327c9d; }
+.dash .bs-tile.cleaning svg:not(.bs-arrow) { color: #b78032; }
+.dash .bs-tile.reserved svg:not(.bs-arrow) { color: #78658f; }
+
+
+/* Category colour cues inspired by the BloomLife front-desk visual language. */
+.dash .stat-card.tone-blue { background: #f0f6fa; border-color: #dce9f0; }
+.dash .stat-card.tone-blue .stat-icon { color: #397f9d; }
+.dash .stat-card.tone-orange { background: #fff8ed; border-color: #f1e4ce; }
+.dash .stat-card.tone-orange .stat-icon { color: #bd873c; }
+.dash .stat-card.tone-red { background: #fff5f4; border-color: #f1dfdc; }
+.dash .stat-card.tone-red .stat-icon { color: #c56b67; }
+.dash .stat-card.tone-blue.active, .dash .stat-card.tone-blue:not(.static):hover { background: #e7f1f6; border-color: #c6dce7; }
+.dash .stat-card.tone-orange.active, .dash .stat-card.tone-orange:not(.static):hover { background: #fdf0dc; border-color: #ead5b5; box-shadow: 0 5px 13px rgba(189, 135, 60, .10); }
+
+/* Keep the three bottom dashboard modules aligned to one shared row height. */
+.dash-bottom { align-items: stretch; }
+.dash-bottom > .ntl,
+.dash-bottom > .bs,
+.dash-bottom > .dd { min-width: 0; height: 100%; }
+.dash-bottom > .bs { align-self: stretch; }
+
+/* Bed Management summary tiles: equal, centred, contained. */
+.dash .bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 2px 4px; }
+.dash .bs-tile { min-height: 108px; min-width: 0; padding: 12px 10px 10px; gap: 5px; justify-content: center; align-items: center; text-align: center; }
+.dash .bs-tile strong { font-size: 22px; }
+.dash .bs-tile svg:not(.bs-arrow) { width: 27px; height: 27px; }
+.dash .bs-tile span { font-size: 13px; }

@@ -1,0 +1,37 @@
+.mds { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px 12px; background: #fff; border: 1px solid #eef1f4; border-radius: 12px; box-shadow: var(--bl-card-shadow); }
+.mds h3 { margin-bottom: 12px; font-size: 13.5px; font-weight: 600; color: #172235; }
+.mds-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 150px 190px; align-items: center; gap: 20px; }
+.mds-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.mds-list li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; }
+.mds-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+.mds-icon.blue { background: #e9f1ff; color: #2d6bdb; }
+.mds-icon.amber { background: #fff1d1; color: #f2a21c; }
+.mds-icon.red { background: #ffe3e6; color: #e8283a; }
+.mds-icon.green { background: #def8e8; color: #1fa35c; }
+.mds-label { font-size: 12px; font-weight: 500; color: #34445a; }
+.mds-label small { margin-left: 4px; font-size: 10.5px; color: #8996a6; }
+.mds-list strong { min-width: 28px; text-align: right; font-size: 14px; font-weight: 700; color: #172235; }
+
+/* ring: rounded segments + soft shadow, as in the Diet Distribution card */
+.mds-chart { position: relative; width: 150px; height: 150px; filter: drop-shadow(0 6px 10px rgba(58, 134, 200, 0.18)); }
+.mds-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.mds-center strong { font-size: 24px; font-weight: 700; line-height: 1.1; color: #172235; }
+.mds-center span { margin-top: 1px; font-size: 10.5px; font-weight: 500; color: #6b7a8e; }
+
+/* tinted legend boxes */
+.mds-legend { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.mds-legend li { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; color: #172235; white-space: nowrap; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.mds-legend li:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(20, 40, 60, 0.08); }
+.mds-legend i { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.mds-legend b { font-weight: 700; }
+.mds-legend span { font-weight: 500; }
+.mds-legend em { margin-left: auto; font-style: normal; font-size: 10.5px; color: #8996a6; }
+.mds-legend .amber { background: #fdf3e3; border-color: #f4e0b8; } .mds-legend .amber i { background: #e8b45d; }
+.mds-legend .rose { background: #fdecee; border-color: #f6cdd2; } .mds-legend .rose i { background: #e5646f; }
+.mds-legend .blue { background: #e9eff9; border-color: #c6d6ee; } .mds-legend .blue i { background: #3a86c8; }
+
+.mds-link { align-self: center; margin-top: 10px; padding: 6px 14px; border: none; border-radius: 8px; background: transparent; color: #1a47c8; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.mds-link:hover { background: #eef3ff; }
+
+@media (max-width: 1200px) { .mds-body { grid-template-columns: minmax(0, 1fr) 150px; } .mds-legend { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; } .mds-legend li { flex: 1 1 150px; } }
+@media (max-width: 560px) { .mds-body { grid-template-columns: 1fr; justify-items: center; } .mds-list { width: 100%; } }

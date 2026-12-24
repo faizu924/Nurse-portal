@@ -1,0 +1,18 @@
+.nd-pill {
+  display: inline-block; padding: 3px 11px; border: none; border-radius: 999px;
+  font-family: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.nd-pill.clickable { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.nd-pill.clickable:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(20, 35, 55, 0.12); }
+.nd-pill-stable { background: #c9f7c6; color: #1b8f3a; }
+.nd-pill-observation { background: #e8ef9a; color: #7a7a05; }
+.nd-pill-critical { background: #ffc8c8; color: #c8222a; }
+.nd-pill-given { background: #c9f7c6; color: #1b8f3a; font-size: 11px; padding: 3px 14px; }
+.nd-pill-pending { background: #fbe3a6; color: #946200; font-size: 11px; padding: 3px 14px; }
+.nd-pill-upcoming { background: #e0e0e0; color: #5b5b5b; font-size: 11px; padding: 3px 14px; }
+/* medication table variants */
+.nd-pill.med { font-size: 10.5px; padding: 3px 11px; }
+.nd-pill.med.nd-pill-due-soon { background: #fff0b8; color: #946200; }
+.nd-pill.med.nd-pill-pending { background: #e1ecff; color: #2455c3; }
+.nd-pill.med.nd-pill-overdue { background: #ffd8dc; color: #d92d35; }
+.nd-pill.med.nd-pill-given { background: #d9f7e5; color: #087b4b; }
